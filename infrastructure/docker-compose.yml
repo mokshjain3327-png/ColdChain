@@ -1,0 +1,27 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: coldchain-postgres
+
+    environment:
+      POSTGRES_DB: coldchain_db
+      POSTGRES_USER: coldchain_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: Asia/Kolkata
+      PGTZ: Asia/Kolkata
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - coldchain_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coldchain_user -d coldchain_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  coldchain_postgres_data:
